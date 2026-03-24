@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live translation · SeamlessM4T v2</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>Live translation</h1>
+        <p class="tagline">
+          Speech-to-speech with Meta SeamlessM4T v2. Press and hold to speak, release to
+          translate.
+        </p>
+        <p id="conn-status" class="conn-status conn-status--disconnected" role="status">
+          Disconnected
+        </p>
+      </header>
+
+      <main class="panel">
+        <section class="langs" aria-labelledby="lang-heading">
+          <h2 id="lang-heading" class="sr-only">Languages</h2>
+          <div class="field">
+            <label for="src-lang">Source language</label>
+            <select id="src-lang" disabled></select>
+          </div>
+          <div class="field">
+            <label for="tgt-lang">Target language</label>
+            <select id="tgt-lang" disabled></select>
+          </div>
+        </section>
+
+        <section class="controls">
+          <button type="button" id="record-btn" class="record-btn" disabled aria-pressed="false">
+            <span class="record-btn__label">Hold to speak</span>
+          </button>
+          <p class="hint" id="record-hint">Allow microphone access when prompted.</p>
+        </section>
+
+        <section class="result" aria-live="polite">
+          <h2>Translation (text)</h2>
+          <p id="translation-text" class="translation-text">&nbsp;</p>
+          <h2>Translation (audio)</h2>
+          <audio id="player" class="player" controls preload="none"></audio>
+        </section>
+
+        <p id="error-msg" class="error-msg" role="alert" hidden></p>
+      </main>
+    </div>
+    <script src="/assets/app.js" type="module"></script>
+  </body>
+</html>
